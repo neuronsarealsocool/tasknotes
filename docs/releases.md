@@ -6,6 +6,7 @@ Welcome to the TaskNotes release notes. Here you can find detailed information a
 
 ### Version 4.x (Current)
 
+- [4.14.5](releases/4.14.5.md)
 - [4.14.4](releases/4.14.4.md)
 - [4.14.3](releases/4.14.3.md)
 - [4.14.2](releases/4.14.2.md)

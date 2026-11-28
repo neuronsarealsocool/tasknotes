@@ -4,6 +4,7 @@ import { TaskInfo, Reminder, EVENT_TASK_UPDATED } from "../types";
 import { parseDateToLocal } from "../utils/dateUtils";
 import { createTaskNotesLogger } from "../utils/tasknotesLogger";
 import { showNotice } from "../ui/notifications";
+import { renderReminderWebLinks } from "../utils/reminderWebLinks";
 
 const tasknotesLogger = createTaskNotesLogger({ tag: "Services/NotificationService" });
 
@@ -42,8 +43,12 @@ class ReminderMediaModal extends Modal {
 		const title = this.task.title || "TaskNotes Reminder";
 
 		const header = contentEl.createDiv({ cls: "tasknotes-reminder-media-modal__header" });
-		header.createEl("h2", { text: title });
-		header.createEl("p", { text: alert?.note || this.message });
+		const openWebLink = (url: string) => {
+			window.open(url, "_blank", "noopener,noreferrer");
+			this.close();
+		};
+		renderReminderWebLinks(header.createEl("h2"), title, openWebLink);
+		renderReminderWebLinks(header.createEl("p"), alert?.note || this.message, openWebLink);
 
 		const mediaContainer = contentEl.createDiv({
 			cls: "tasknotes-reminder-media-modal__media",
@@ -505,7 +510,13 @@ export class NotificationService {
 
 	private playReminderMedia(task: TaskInfo, reminder: Reminder, message: string): void {
 		const alert = reminder.alert;
-		if (!alert?.video && !alert?.audio) {
+		if (
+			!alert?.video &&
+			!alert?.audio &&
+			!alert?.note &&
+			alert?.style !== "fullscreen" &&
+			alert?.style !== "alarm"
+		) {
 			return;
 		}
 
