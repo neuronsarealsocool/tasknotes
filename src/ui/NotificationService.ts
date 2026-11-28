@@ -9,8 +9,8 @@ import {
 	isReminderDismissed,
 	parseReminderDismissedThrough,
 	REMINDER_DISMISSED_THROUGH_FIELD,
-	writeReminderDismissal,
 } from "../utils/reminderDismissal";
+import { writeReminderDismissal } from "./reminderDismissalSync";
 
 const tasknotesLogger = createTaskNotesLogger({ tag: "Services/NotificationService" });
 

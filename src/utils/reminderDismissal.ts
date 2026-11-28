@@ -1,6 +1,4 @@
 import type { TaskInfo } from "../types";
-import { App, TFile } from "obsidian";
-import { processVaultFrontMatter } from "../core/VaultMutationService";
 
 export const REMINDER_DISMISSED_THROUGH_FIELD = "companion_reminder_dismissed_through";
 
@@ -24,17 +22,4 @@ export function stampReminderDismissal(
 	);
 	frontmatter[REMINDER_DISMISSED_THROUGH_FIELD] = latest;
 	return latest;
-}
-
-export async function writeReminderDismissal(
-	app: App,
-	path: string,
-	notifyAt: number
-): Promise<void> {
-	const file = app.vault.getAbstractFileByPath(path);
-	if (!(file instanceof TFile)) throw new Error(`Cannot find reminder task: ${path}`);
-	const through = Math.max(Date.now(), notifyAt);
-	await processVaultFrontMatter(app, file, (frontmatter) => {
-		stampReminderDismissal(frontmatter, through);
-	});
 }
