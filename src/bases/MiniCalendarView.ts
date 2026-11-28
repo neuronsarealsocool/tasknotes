@@ -1,3 +1,4 @@
+import { isPhoneOnlyAlarmValue, PHONE_ONLY_ALARM_FIELD } from "../utils/phoneOnlyAlarm";
 import {
 	TFile,
 	FuzzySuggestModal,
@@ -302,6 +303,12 @@ export class MiniCalendarView extends BasesViewBase {
 			try {
 				const file = item.file;
 				if (!file) continue;
+				if (
+					isPhoneOnlyAlarmValue(
+						this.dataAdapter.getPropertyValue(item, `note.${PHONE_ONLY_ALARM_FIELD}`)
+					)
+				)
+					continue;
 
 				// Get date value from the configured property
 				const dateValue = this.getDateValueFromProperty(item, this.dateProperty);

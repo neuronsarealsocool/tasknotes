@@ -1,3 +1,4 @@
+import { isPhoneOnlyAlarmValue, PHONE_ONLY_ALARM_FIELD } from "../utils/phoneOnlyAlarm";
 import { format } from "date-fns";
 import {
 	formatDateForStorage,
@@ -125,6 +126,11 @@ export function buildCalendarPropertyEvent<TEntry>({
 	if (!file) {
 		return null;
 	}
+	if (
+		isPhoneOnlyAlarmValue(getPropertyValue(entry, `note.${PHONE_ONLY_ALARM_FIELD}`)) ||
+		isPhoneOnlyAlarmValue(getPropertyValue(entry, PHONE_ONLY_ALARM_FIELD))
+	)
+		return null;
 
 	const startNormalized = normalizeDateValueForCalendar(
 		getPropertyValue(entry, startDateProperty)

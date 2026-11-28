@@ -1,3 +1,4 @@
+import { isPhoneOnlyAlarmValue, PHONE_ONLY_ALARM_FIELD } from "../utils/phoneOnlyAlarm";
 import { FieldMapping, PriorityConfig, StatusConfig, TaskInfo } from "../types";
 import type { UserMappedField } from "../types/settings";
 import {
@@ -69,7 +70,7 @@ export class FieldMapper {
 			frontmatter !== null && typeof frontmatter === "object" && !Array.isArray(frontmatter)
 				? (frontmatter as Record<string, unknown>)
 				: undefined;
-		return mapTaskFromFrontmatter(
+		const task: Partial<TaskInfo> = mapTaskFromFrontmatter(
 			this.mapping,
 			frontmatterRecord,
 			filePath,
@@ -78,6 +79,10 @@ export class FieldMapper {
 			this.statuses,
 			this.priorities
 		);
+		if (frontmatterRecord?.[PHONE_ONLY_ALARM_FIELD] !== undefined) {
+			task.phoneOnlyAlarm = isPhoneOnlyAlarmValue(frontmatterRecord[PHONE_ONLY_ALARM_FIELD]);
+		}
+		return task;
 	}
 
 	/**
@@ -90,7 +95,13 @@ export class FieldMapper {
 		taskTag?: string,
 		storeTitleInFilename?: boolean
 	): Record<string, unknown> {
-		return mapTaskToFrontmatter(this.mapping, taskData, taskTag, storeTitleInFilename, this.userFields);
+		return mapTaskToFrontmatter(
+			this.mapping,
+			taskData,
+			taskTag,
+			storeTitleInFilename,
+			this.userFields
+		);
 	}
 
 	/**

@@ -1625,6 +1625,7 @@ export async function generateCalendarEvents(
 		visibleEndDate,
 	} = options;
 
+	tasks = tasks.filter((task) => !task.phoneOnlyAlarm);
 	const events: CalendarEvent[] = [];
 	const materializedOccurrenceDateIndex = buildMaterializedOccurrenceDateIndex(tasks, plugin);
 	const todayDate = showOverdueOnToday ? getCurrentDateString() : null;

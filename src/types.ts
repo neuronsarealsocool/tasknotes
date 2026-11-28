@@ -460,6 +460,7 @@ export interface TaskInfo {
 	scheduled?: string; // Date (YYYY-MM-DD) when task is scheduled to be worked on
 	path: string;
 	archived: boolean;
+	phoneOnlyAlarm?: boolean; // Companion alarm hidden from desktop calendars and notifications
 	tags?: string[];
 	contexts?: string[];
 	projects?: string[];

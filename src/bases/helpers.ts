@@ -1,3 +1,4 @@
+import { isPhoneOnlyAlarmValue, PHONE_ONLY_ALARM_FIELD } from "../utils/phoneOnlyAlarm";
 import TaskNotesPlugin from "../main";
 import { Reminder, TaskDependency, TaskInfo, TimeEntry } from "../types";
 import type { OccurrenceMaterializationMode, OccurrenceNextTrigger } from "@tasknotes/model";
@@ -90,13 +91,9 @@ function toOptionalNumber(value: unknown): number | undefined {
 	return undefined;
 }
 
-function toOccurrenceMaterializationMode(
-	value: unknown
-): Optional<OccurrenceMaterializationMode> {
+function toOccurrenceMaterializationMode(value: unknown): Optional<OccurrenceMaterializationMode> {
 	const mode = toOptionalString(value);
-	return mode === "manual" || mode === "on_completion" || mode === "rolling"
-		? mode
-		: undefined;
+	return mode === "manual" || mode === "on_completion" || mode === "rolling" ? mode : undefined;
 }
 
 function toOccurrenceNextTrigger(value: unknown): Optional<OccurrenceNextTrigger> {
@@ -243,6 +240,13 @@ function createTaskInfoFromProperties(
 		priority: toOptionalString(props.priority) || "normal",
 		path: basesItem.path || "",
 		archived: props.archived === true,
+		...(props.phoneOnlyAlarm !== undefined || props[PHONE_ONLY_ALARM_FIELD] !== undefined
+			? {
+					phoneOnlyAlarm: isPhoneOnlyAlarmValue(
+						props.phoneOnlyAlarm ?? props[PHONE_ONLY_ALARM_FIELD]
+					),
+				}
+			: {}),
 		due: toOptionalString(props.due),
 		scheduled: toOptionalString(props.scheduled),
 		contexts: toStringArray(props.contexts),
@@ -302,6 +306,9 @@ function enrichTaskInfoFromCache(taskInfo: TaskInfo, plugin?: TaskNotesPlugin): 
 
 	return {
 		...cachedTask,
+		...(taskInfo.phoneOnlyAlarm !== undefined
+			? { phoneOnlyAlarm: taskInfo.phoneOnlyAlarm }
+			: {}),
 		basesData: taskInfo.basesData,
 		customProperties: mergeCustomProperties(
 			cachedTask.customProperties,
@@ -335,16 +342,22 @@ export function createTaskInfoFromBasesData(
 		});
 
 		// Merge file properties with existing custom properties
-		return enrichTaskInfoFromCache({
-			...taskInfo,
-			customProperties: {
-				...mappedTaskInfo.customProperties,
-				...taskInfo.customProperties,
-				...fileProperties,
+		return enrichTaskInfoFromCache(
+			{
+				...taskInfo,
+				customProperties: {
+					...mappedTaskInfo.customProperties,
+					...taskInfo.customProperties,
+					...fileProperties,
+				},
 			},
-		}, plugin);
+			plugin
+		);
 	} else {
-		return enrichTaskInfoFromCache(createTaskInfoFromProperties(props, basesItem, plugin), plugin);
+		return enrichTaskInfoFromCache(
+			createTaskInfoFromProperties(props, basesItem, plugin),
+			plugin
+		);
 	}
 }
 

@@ -309,7 +309,7 @@ export class NotificationService {
 		const windowEnd = now + this.QUEUE_WINDOW;
 
 		for (const task of tasks) {
-			if (this.isTaskCompleted(task)) {
+			if (this.isTaskCompleted(task) || task.phoneOnlyAlarm) {
 				continue;
 			}
 
@@ -457,6 +457,7 @@ export class NotificationService {
 			item.taskPath,
 			this.plugin.settings.storeTitleInFilename
 		) as TaskInfo;
+		if (task.phoneOnlyAlarm) return;
 
 		const reminder =
 			task.reminders?.find((taskReminder) => taskReminder.id === item.reminder.id) ??
@@ -681,7 +682,7 @@ export class NotificationService {
 		const now = Date.now();
 		const windowEnd = now + this.QUEUE_WINDOW;
 
-		if (this.isTaskCompleted(task)) {
+		if (this.isTaskCompleted(task) || task.phoneOnlyAlarm) {
 			return;
 		}
 
@@ -728,7 +729,7 @@ export class NotificationService {
 			return;
 		}
 
-		if (this.isTaskCompleted(task)) {
+		if (this.isTaskCompleted(task) || task.phoneOnlyAlarm) {
 			this.closeMediaModalsForTask(taskPath);
 			return;
 		}

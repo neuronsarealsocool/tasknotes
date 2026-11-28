@@ -132,6 +132,7 @@ export function buildCalendarDataSignaturePropertyIds(options: {
 	}
 	addPropertyId("tags");
 	addPropertyId("archived");
+	addPropertyId("companion_alarm");
 
 	for (const propertyId of options.visiblePropertyIds ?? []) {
 		addPropertyId(propertyId);
