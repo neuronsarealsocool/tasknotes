@@ -1,7 +1,7 @@
 import { TFile, EventRef, Modal, Notice, normalizePath } from "obsidian";
 import TaskNotesPlugin from "../main";
 import { TaskInfo, Reminder, EVENT_TASK_UPDATED } from "../types";
-import { parseDateToLocal } from "../utils/dateUtils";
+import { parseDateToLocal, formatDateForStorage } from "../utils/dateUtils";
 import { createTaskNotesLogger } from "../utils/tasknotesLogger";
 import { showNotice } from "../ui/notifications";
 import { renderReminderWebLinks } from "../utils/reminderWebLinks";
@@ -9,6 +9,7 @@ import {
 	isReminderDismissed,
 	parseReminderDismissedThrough,
 	REMINDER_DISMISSED_THROUGH_FIELD,
+	writeReminderDismissal,
 } from "../utils/reminderDismissal";
 
 const tasknotesLogger = createTaskNotesLogger({ tag: "Services/NotificationService" });
@@ -23,6 +24,8 @@ type ReminderMediaElement = HTMLAudioElement | HTMLVideoElement;
 
 class ReminderMediaModal extends Modal {
 	private mediaElements: ReminderMediaElement[] = [];
+	private syncDismissal = true;
+	private closed = false;
 
 	constructor(
 		private plugin: TaskNotesPlugin,
@@ -30,6 +33,7 @@ class ReminderMediaModal extends Modal {
 		private reminder: Reminder,
 		private message: string,
 		private notifyAt: number,
+		private onAcknowledge: (path: string, notifyAt: number) => Promise<void>,
 		private onDismiss: () => void
 	) {
 		super(plugin.app);
@@ -41,6 +45,11 @@ class ReminderMediaModal extends Modal {
 
 	isDismissedThrough(through: number): boolean {
 		return this.notifyAt <= through;
+	}
+
+	closeWithoutSync(): void {
+		this.syncDismissal = false;
+		this.close();
 	}
 
 	onOpen(): void {
@@ -125,10 +134,33 @@ class ReminderMediaModal extends Modal {
 			cls: "mod-cta",
 		});
 		dismissButton.addEventListener("click", () => this.close());
+		const completeButton = actions.createEl("button", { text: "Complete" });
+		completeButton.addEventListener("click", () => {
+			completeButton.disabled = true;
+			void this.completeReminderTask().catch(() => {
+				completeButton.disabled = false;
+				new Notice("Could not complete reminder task");
+			});
+		});
 
 		this.scope.register([], "Escape", () => {
 			this.close();
 		});
+	}
+
+	private async completeReminderTask(): Promise<void> {
+		const task = (await this.plugin.cacheManager.getTaskInfo(this.task.path)) ?? this.task;
+		if (task.recurrence) {
+			const date = await this.plugin.taskService.resolveRecurringTaskActionDate(task);
+			if (!task.complete_instances?.includes(formatDateForStorage(date))) {
+				this.task = await this.plugin.taskService.toggleRecurringTaskComplete(task, date);
+			}
+		} else if (!this.plugin.statusManager.isCompletedStatus(task.status)) {
+			const status = this.plugin.statusManager.getCompletedStatuses()[0] || "done";
+			this.task = await this.plugin.taskService.updateProperty(task, "status", status);
+		}
+		await this.onAcknowledge(this.task.path, this.notifyAt);
+		this.closeWithoutSync();
 	}
 
 	private async playVideoWithAutoplayFallback(video: HTMLVideoElement): Promise<void> {
@@ -147,6 +179,8 @@ class ReminderMediaModal extends Modal {
 	}
 
 	onClose(): void {
+		if (this.closed) return;
+		this.closed = true;
 		for (const media of this.mediaElements) {
 			media.pause();
 			media.removeAttribute("src");
@@ -154,6 +188,11 @@ class ReminderMediaModal extends Modal {
 		}
 		this.mediaElements = [];
 		this.contentEl.empty();
+		if (this.syncDismissal) {
+			void this.onAcknowledge(this.task.path, this.notifyAt).catch(() => {
+				new Notice("Could not sync reminder dismissal");
+			});
+		}
 		this.onDismiss();
 	}
 
@@ -272,7 +311,7 @@ export class NotificationService {
 		}
 		this.activeAudioContexts.clear();
 		for (const modal of this.activeMediaModals) {
-			modal.close();
+			modal.closeWithoutSync();
 		}
 		this.activeMediaModals.clear();
 		this.notificationQueue = [];
@@ -537,16 +576,24 @@ export class NotificationService {
 
 		if (alert.allowOverlay === false) {
 			for (const modal of this.activeMediaModals) {
-				modal.close();
+				modal.closeWithoutSync();
 			}
 			this.activeMediaModals.clear();
 		}
 
 		const notifyAt = this.calculateNotificationTime(task, reminder) ?? Date.now();
 		if (isReminderDismissed(task, notifyAt)) return;
-		const modal = new ReminderMediaModal(this.plugin, task, reminder, message, notifyAt, () => {
-			this.activeMediaModals.delete(modal);
-		});
+		const modal = new ReminderMediaModal(
+			this.plugin,
+			task,
+			reminder,
+			message,
+			notifyAt,
+			(path, time) => writeReminderDismissal(this.plugin.app, path, time),
+			() => {
+				this.activeMediaModals.delete(modal);
+			}
+		);
 		this.activeMediaModals.add(modal);
 		modal.open();
 	}
@@ -777,7 +824,7 @@ export class NotificationService {
 					modal.isForTask(taskPath) &&
 					modal.isDismissedThrough(task.reminderDismissedThrough)
 				)
-					modal.close();
+					modal.closeWithoutSync();
 			}
 		}
 
@@ -803,12 +850,29 @@ export class NotificationService {
 	private setupTaskUpdateListener(): void {
 		this.taskUpdateListener = this.plugin.emitter.on(
 			EVENT_TASK_UPDATED,
-			async ({ path, updatedTask }) => {
+			async ({ path, updatedTask, originalTask }) => {
 				if (!path || !updatedTask) {
 					return;
 				}
 
 				await this.refreshTaskReminders(path, updatedTask);
+				const completedNow =
+					originalTask &&
+					((!this.isTaskCompleted(originalTask) && this.isTaskCompleted(updatedTask)) ||
+						updatedTask.complete_instances?.some(
+							(date: string) => !originalTask.complete_instances?.includes(date)
+						));
+				if (completedNow) {
+					try {
+						await writeReminderDismissal(this.plugin.app, path, Date.now());
+					} catch (error) {
+						tasknotesLogger.error("Could not sync task completion dismissal", {
+							category: "persistence",
+							operation: "syncing-task-completion-dismissal",
+							error,
+						});
+					}
+				}
 			}
 		);
 	}
@@ -835,7 +899,7 @@ export class NotificationService {
 	private closeMediaModalsForTask(taskPath: string): void {
 		for (const modal of Array.from(this.activeMediaModals)) {
 			if (modal.isForTask(taskPath)) {
-				modal.close();
+				modal.closeWithoutSync();
 			}
 		}
 	}
