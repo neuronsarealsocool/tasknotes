@@ -1,4 +1,8 @@
 import { isPhoneOnlyAlarmValue, PHONE_ONLY_ALARM_FIELD } from "../utils/phoneOnlyAlarm";
+import {
+	parseReminderDismissedThrough,
+	REMINDER_DISMISSED_THROUGH_FIELD,
+} from "../utils/reminderDismissal";
 import { FieldMapping, PriorityConfig, StatusConfig, TaskInfo } from "../types";
 import type { UserMappedField } from "../types/settings";
 import {
@@ -82,6 +86,10 @@ export class FieldMapper {
 		if (frontmatterRecord?.[PHONE_ONLY_ALARM_FIELD] !== undefined) {
 			task.phoneOnlyAlarm = isPhoneOnlyAlarmValue(frontmatterRecord[PHONE_ONLY_ALARM_FIELD]);
 		}
+		const dismissedThrough = parseReminderDismissedThrough(
+			frontmatterRecord?.[REMINDER_DISMISSED_THROUGH_FIELD]
+		);
+		if (dismissedThrough !== undefined) task.reminderDismissedThrough = dismissedThrough;
 		return task;
 	}
 

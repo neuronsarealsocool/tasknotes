@@ -461,6 +461,7 @@ export interface TaskInfo {
 	path: string;
 	archived: boolean;
 	phoneOnlyAlarm?: boolean; // Companion alarm hidden from desktop calendars and notifications
+	reminderDismissedThrough?: number; // Synced phone dismissal cutoff in UTC milliseconds
 	tags?: string[];
 	contexts?: string[];
 	projects?: string[];

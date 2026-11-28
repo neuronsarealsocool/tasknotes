@@ -41,6 +41,7 @@ const createService = () => {
 		getTaskInfo: jest.fn<Promise<TaskInfo | null>, [string]>(),
 	};
 	const plugin = {
+		app: { vault: { getAbstractFileByPath: jest.fn().mockReturnValue(null) } },
 		settings: {
 			enableNotifications: true,
 			notificationType: "in-app",

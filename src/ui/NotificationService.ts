@@ -5,6 +5,11 @@ import { parseDateToLocal } from "../utils/dateUtils";
 import { createTaskNotesLogger } from "../utils/tasknotesLogger";
 import { showNotice } from "../ui/notifications";
 import { renderReminderWebLinks } from "../utils/reminderWebLinks";
+import {
+	isReminderDismissed,
+	parseReminderDismissedThrough,
+	REMINDER_DISMISSED_THROUGH_FIELD,
+} from "../utils/reminderDismissal";
 
 const tasknotesLogger = createTaskNotesLogger({ tag: "Services/NotificationService" });
 
@@ -24,6 +29,7 @@ class ReminderMediaModal extends Modal {
 		private task: TaskInfo,
 		private reminder: Reminder,
 		private message: string,
+		private notifyAt: number,
 		private onDismiss: () => void
 	) {
 		super(plugin.app);
@@ -31,6 +37,10 @@ class ReminderMediaModal extends Modal {
 
 	isForTask(taskPath: string): boolean {
 		return this.task.path === taskPath;
+	}
+
+	isDismissedThrough(through: number): boolean {
+		return this.notifyAt <= through;
 	}
 
 	onOpen(): void {
@@ -330,7 +340,7 @@ export class NotificationService {
 				}
 
 				const notifyAt = this.calculateNotificationTime(task, reminder);
-				if (notifyAt === null) {
+				if (notifyAt === null || isReminderDismissed(task, notifyAt)) {
 					continue;
 				}
 
@@ -462,7 +472,12 @@ export class NotificationService {
 			item.taskPath,
 			this.plugin.settings.storeTitleInFilename
 		) as TaskInfo;
-		if (task.phoneOnlyAlarm) return;
+		if (
+			task.phoneOnlyAlarm ||
+			this.isTaskCompleted(task) ||
+			isReminderDismissed(task, item.notifyAt)
+		)
+			return;
 
 		const reminder =
 			task.reminders?.find((taskReminder) => taskReminder.id === item.reminder.id) ??
@@ -527,7 +542,9 @@ export class NotificationService {
 			this.activeMediaModals.clear();
 		}
 
-		const modal = new ReminderMediaModal(this.plugin, task, reminder, message, () => {
+		const notifyAt = this.calculateNotificationTime(task, reminder) ?? Date.now();
+		if (isReminderDismissed(task, notifyAt)) return;
+		const modal = new ReminderMediaModal(this.plugin, task, reminder, message, notifyAt, () => {
 			this.activeMediaModals.delete(modal);
 		});
 		this.activeMediaModals.add(modal);
@@ -708,7 +725,7 @@ export class NotificationService {
 			}
 
 			const notifyAt = this.calculateNotificationTime(task, reminder);
-			if (notifyAt === null) {
+			if (notifyAt === null || isReminderDismissed(task, notifyAt)) {
 				continue;
 			}
 
@@ -731,13 +748,37 @@ export class NotificationService {
 		this.removeNotificationsForTask(taskPath);
 		this.clearProcessedRemindersForTask(taskPath);
 
-		const task =
+		let task =
 			updatedTask === undefined
 				? await this.plugin.cacheManager.getTaskInfo(taskPath)
 				: updatedTask;
 
 		if (!task) {
 			return;
+		}
+		// A synced dismissal must also work while a recent desktop edit is still in
+		// the optimistic task cache. Read this independent signal from fresh metadata.
+		const file = this.plugin.app.vault.getAbstractFileByPath(taskPath);
+		if (file instanceof TFile) {
+			const through = parseReminderDismissedThrough(
+				this.plugin.app.metadataCache.getFileCache(file)?.frontmatter?.[
+					REMINDER_DISMISSED_THROUGH_FIELD
+				]
+			);
+			if (through !== undefined)
+				task = {
+					...task,
+					reminderDismissedThrough: Math.max(task.reminderDismissedThrough ?? 0, through),
+				};
+		}
+		if (task.reminderDismissedThrough !== undefined) {
+			for (const modal of Array.from(this.activeMediaModals)) {
+				if (
+					modal.isForTask(taskPath) &&
+					modal.isDismissedThrough(task.reminderDismissedThrough)
+				)
+					modal.close();
+			}
 		}
 
 		if (this.isTaskCompleted(task) || task.phoneOnlyAlarm) {
