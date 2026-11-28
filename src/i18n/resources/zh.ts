@@ -2600,6 +2600,22 @@ export const zh: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			reminderOverlay: {
+				title: "提醒叠加层",
+				description: "更改将应用于此任务的所有提醒。",
+				note: "通知备注",
+				video: "视频文件",
+				audio: "音频文件",
+				browse: "从仓库中选择",
+				import: "从计算机添加",
+				remove: "移除",
+				loop: "循环播放媒体直到关闭提醒",
+				videoPicker: "选择提醒视频",
+				audioPicker: "选择提醒音频",
+				noFiles: "仓库中没有找到匹配的媒体文件。",
+				importFailed: "无法将媒体添加到仓库。",
+				importing: "正在添加媒体…",
+			},
 			title: "编辑任务",
 			sections: {
 				completions: "完成",

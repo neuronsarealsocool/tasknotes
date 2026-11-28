@@ -2602,6 +2602,22 @@ export const pt: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			reminderOverlay: {
+				title: "Sobreposição do lembrete",
+				description: "As alterações aplicam-se a todos os lembretes desta tarefa.",
+				note: "Nota da notificação",
+				video: "Ficheiro de vídeo",
+				audio: "Ficheiro de áudio",
+				browse: "Escolher do cofre",
+				import: "Adicionar do computador",
+				remove: "Remover",
+				loop: "Repetir até fechar o lembrete",
+				videoPicker: "Escolher vídeo do lembrete",
+				audioPicker: "Escolher áudio do lembrete",
+				noFiles: "Não foram encontrados ficheiros multimédia compatíveis no cofre.",
+				importFailed: "Não foi possível adicionar o conteúdo multimédia ao cofre.",
+				importing: "A adicionar conteúdo multimédia…",
+			},
 			title: "Editar tarefa",
 			sections: {
 				completions: "Conclusões",

@@ -2600,6 +2600,22 @@ export const ja: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			reminderOverlay: {
+				title: "リマインダーのオーバーレイ",
+				description: "変更はこのタスクのすべてのリマインダーに適用されます。",
+				note: "通知メモ",
+				video: "動画ファイル",
+				audio: "音声ファイル",
+				browse: "保管庫から選択",
+				import: "コンピューターから追加",
+				remove: "削除",
+				loop: "閉じるまでメディアを繰り返す",
+				videoPicker: "リマインダーの動画を選択",
+				audioPicker: "リマインダーの音声を選択",
+				noFiles: "保管庫に対応するメディアファイルが見つかりません。",
+				importFailed: "メディアを保管庫に追加できませんでした。",
+				importing: "メディアを追加中…",
+			},
 			title: "タスクを編集",
 			sections: {
 				completions: "完了",

@@ -1627,3 +1627,48 @@ body.is-mobile .tasknotes-plugin .task-project-item--task-card .task-project-rem
     color: var(--text-muted);
     margin-top: 2px;
 }
+
+.tasknotes-plugin .task-edit-reminder-overlay {
+	margin-top: var(--size-4-4);
+	padding-top: var(--size-4-2);
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.tasknotes-plugin .task-edit-reminder-overlay__description {
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.tasknotes-plugin .task-edit-reminder-overlay .setting-item {
+	align-items: flex-start;
+}
+
+.tasknotes-plugin .task-edit-reminder-overlay .setting-item-control {
+	min-width: 0;
+	flex-wrap: wrap;
+	gap: var(--size-4-2);
+}
+
+.tasknotes-plugin .task-edit-reminder-overlay__media {
+	flex-direction: column;
+	gap: var(--size-4-2);
+}
+
+.tasknotes-plugin .task-edit-reminder-overlay__media .setting-item-info {
+	margin-right: 0;
+}
+
+.tasknotes-plugin .task-edit-reminder-overlay__media .setting-item-control {
+	width: 100%;
+	justify-content: flex-start;
+}
+
+.tasknotes-plugin .task-edit-reminder-overlay__media input[type="text"] {
+	flex: 1 0 100%;
+}
+
+.tasknotes-plugin .task-edit-reminder-overlay textarea,
+.tasknotes-plugin .task-edit-reminder-overlay input[type="text"] {
+	width: 100%;
+	min-width: 0;
+}

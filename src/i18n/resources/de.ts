@@ -2600,6 +2600,22 @@ export const de: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			reminderOverlay: {
+				title: "Erinnerungs-Overlay",
+				description: "Änderungen gelten für alle Erinnerungen dieser Aufgabe.",
+				note: "Benachrichtigungsnotiz",
+				video: "Videodatei",
+				audio: "Audiodatei",
+				browse: "Aus Vault auswählen",
+				import: "Vom Computer hinzufügen",
+				remove: "Entfernen",
+				loop: "Medien bis zum Schließen wiederholen",
+				videoPicker: "Erinnerungsvideo auswählen",
+				audioPicker: "Erinnerungsaudio auswählen",
+				noFiles: "Keine passenden Mediendateien im Vault gefunden.",
+				importFailed: "Die Medien konnten dem Vault nicht hinzugefügt werden.",
+				importing: "Medien werden hinzugefügt…",
+			},
 			title: "Aufgabe bearbeiten",
 			sections: {
 				completions: "Abschlüsse",

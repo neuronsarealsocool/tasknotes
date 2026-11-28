@@ -2600,6 +2600,22 @@ export const es: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			reminderOverlay: {
+				title: "Superposición del recordatorio",
+				description: "Los cambios se aplican a todos los recordatorios de esta tarea.",
+				note: "Nota de la notificación",
+				video: "Archivo de vídeo",
+				audio: "Archivo de audio",
+				browse: "Elegir de la bóveda",
+				import: "Añadir desde el ordenador",
+				remove: "Quitar",
+				loop: "Repetir hasta descartar el recordatorio",
+				videoPicker: "Elegir vídeo del recordatorio",
+				audioPicker: "Elegir audio del recordatorio",
+				noFiles: "No se encontraron archivos multimedia compatibles en la bóveda.",
+				importFailed: "No se pudo añadir el archivo multimedia a la bóveda.",
+				importing: "Añadiendo archivo multimedia…",
+			},
 			title: "Editar tarea",
 			sections: {
 				completions: "Finalizaciones",

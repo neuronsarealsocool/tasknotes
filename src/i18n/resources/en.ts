@@ -2760,6 +2760,22 @@ export const en: TranslationTree = {
 			},
 		},
 		taskEdit: {
+			reminderOverlay: {
+				title: "Reminder overlay",
+				description: "Changes apply to all reminders for this task.",
+				note: "Notification note",
+				video: "Video file",
+				audio: "Audio file",
+				browse: "Choose from vault",
+				import: "Add from computer",
+				remove: "Remove",
+				loop: "Loop media until dismissed",
+				videoPicker: "Choose reminder video",
+				audioPicker: "Choose reminder audio",
+				noFiles: "No matching media files found in the vault.",
+				importFailed: "Could not add media to the vault.",
+				importing: "Adding media…",
+			},
 			title: "Edit task",
 			sections: {
 				completions: "Completions",

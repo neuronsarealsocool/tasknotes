@@ -15,7 +15,16 @@ import { createCompletionsCalendarSection } from "./taskEditCompletions";
 import { BlockingUpdates } from "./taskEditChanges";
 import { createTaskModalActionButtons } from "./taskModalActionButtons";
 import { showTaskModalReminderContextMenu } from "./taskModalActionMenus";
-import { buildTaskEditChangesFromModalState } from "./taskEditChangeState";
+import { buildTaskEditChangesFromModalState, readTaskEditFrontmatter } from "./taskEditChangeState";
+import { TaskReminderOverlayEditor } from "./TaskReminderOverlayEditor";
+import {
+	applySharedReminderOverlay,
+	initialReminderOverlay,
+	COMPANION_REMINDER_OVERLAY_FIELD,
+	type ReminderOverlay,
+} from "./taskReminderOverlayState";
+import type { TaskUpdateInput } from "../services/task-service/taskUpdatePlanning";
+import type { TaskModalActionMenuContext } from "./taskModalActionMenus";
 import { buildTaskEditFormStateFromTask } from "./taskEditFormState";
 import { applyTaskEditSubtaskChanges, hasTaskEditSubtaskChanges } from "./taskEditSubtasks";
 import { createTaskNotesLogger } from "../utils/tasknotesLogger";
@@ -44,6 +53,9 @@ export class TaskEditModal extends TaskModal {
 	private isShowingConfirmation = false;
 	private pendingClose = false;
 	private isConvertingNoteToTask = false;
+	private reminderOverlay: ReminderOverlay = initialReminderOverlay([], undefined);
+	private initialOverlay: ReminderOverlay = this.reminderOverlay;
+	private overlayEditor: TaskReminderOverlayEditor | undefined = undefined;
 
 	constructor(app: App, plugin: TaskNotesPlugin, options: TaskEditOptions) {
 		super(app, plugin);
@@ -122,6 +134,12 @@ export class TaskEditModal extends TaskModal {
 		this.recurrenceRule = formState.recurrenceRule;
 		this.recurrenceAnchor = formState.recurrenceAnchor;
 		this.reminders = formState.reminders;
+		const frontmatter = readTaskEditFrontmatter({ app: this.app, taskPath: this.task.path });
+		this.reminderOverlay = initialReminderOverlay(
+			this.reminders,
+			frontmatter[COMPANION_REMINDER_OVERLAY_FIELD]
+		);
+		this.initialOverlay = { ...this.reminderOverlay };
 		this.details = formState.details;
 		this.originalDetails = formState.originalDetails;
 		this.userFields = formState.userFields;
@@ -148,6 +166,21 @@ export class TaskEditModal extends TaskModal {
 		// Override parent method to use the actual task with its path
 		// Update the task object with current form values before showing menu
 		showTaskModalReminderContextMenu(this.getActionMenuContext(), event, this.task);
+	}
+
+	protected getActionMenuContext(): TaskModalActionMenuContext {
+		const context = super.getActionMenuContext();
+		return {
+			...context,
+			setReminders: (reminders) => {
+				const existingIds = new Set(this.reminders.map((reminder) => reminder.id));
+				this.reminders = reminders.map((reminder) =>
+					existingIds.has(reminder.id) || reminder.alert
+						? reminder
+						: { ...reminder, alert: { ...this.reminderOverlay } }
+				);
+			},
+		};
 	}
 
 	onOpen(): void {
@@ -268,6 +301,22 @@ export class TaskEditModal extends TaskModal {
 	 * Add completions calendar and metadata sections after details
 	 */
 	protected createAdditionalSections(container: HTMLElement): void {
+		this.overlayEditor = new TaskReminderOverlayEditor({
+			app: this.app,
+			container,
+			sourcePath: this.task.path,
+			getOverlay: () => this.reminderOverlay,
+			translate: (key) => this.t(key),
+			onChange: (next) => {
+				this.reminders = applySharedReminderOverlay(
+					this.reminders,
+					this.reminderOverlay,
+					next
+				);
+				this.reminderOverlay = next;
+				this.updateReminderIconState();
+			},
+		});
 		createCompletionsCalendarSection(container, {
 			task: this.task,
 			plugin: this.plugin,
@@ -379,6 +428,8 @@ export class TaskEditModal extends TaskModal {
 	}
 
 	onClose(): void {
+		this.overlayEditor?.destroy();
+		this.overlayEditor = undefined;
 		// Clean up keyboard handler
 		if (this.editModalKeyboardHandler) {
 			this.containerEl.removeEventListener("keydown", this.editModalKeyboardHandler);
@@ -555,7 +606,7 @@ export class TaskEditModal extends TaskModal {
 		}
 	}
 
-	private getChanges(options: { includeConversionWrite?: boolean } = {}): Partial<TaskInfo> {
+	private getChanges(options: { includeConversionWrite?: boolean } = {}): TaskUpdateInput {
 		const result = buildTaskEditChangesFromModalState({
 			app: this.app,
 			task: this.task,
@@ -603,7 +654,13 @@ export class TaskEditModal extends TaskModal {
 			result.changes.dateModified = getCurrentTimestamp();
 		}
 
-		return result.changes;
+		const changes: TaskUpdateInput = result.changes;
+		if (JSON.stringify(this.reminderOverlay) !== JSON.stringify(this.initialOverlay)) {
+			changes.customFrontmatter = {
+				[COMPANION_REMINDER_OVERLAY_FIELD]: this.reminderOverlay,
+			};
+		}
+		return changes;
 	}
 
 	protected async openTaskNote(): Promise<void> {

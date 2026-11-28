@@ -530,6 +530,7 @@ export interface Reminder {
 	alert?: {
 		style?: string;
 		note?: string;
+		image?: string;
 		video?: string;
 		audio?: string;
 		audioLoop?: boolean;

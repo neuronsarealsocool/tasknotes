@@ -2584,6 +2584,22 @@ export const ko: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			reminderOverlay: {
+				title: "알림 오버레이",
+				description: "변경 사항은 이 작업의 모든 알림에 적용됩니다.",
+				note: "알림 메모",
+				video: "동영상 파일",
+				audio: "오디오 파일",
+				browse: "보관함에서 선택",
+				import: "컴퓨터에서 추가",
+				remove: "제거",
+				loop: "닫을 때까지 미디어 반복",
+				videoPicker: "알림 동영상 선택",
+				audioPicker: "알림 오디오 선택",
+				noFiles: "보관함에서 호환되는 미디어 파일을 찾을 수 없습니다.",
+				importFailed: "보관함에 미디어를 추가하지 못했습니다.",
+				importing: "미디어 추가 중…",
+			},
 			title: "작업 편집",
 			sections: {
 				completions: "완료",

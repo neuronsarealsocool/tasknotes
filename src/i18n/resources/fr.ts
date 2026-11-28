@@ -2600,6 +2600,22 @@ export const fr: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			reminderOverlay: {
+				title: "Superposition du rappel",
+				description: "Les modifications s’appliquent à tous les rappels de cette tâche.",
+				note: "Note de notification",
+				video: "Fichier vidéo",
+				audio: "Fichier audio",
+				browse: "Choisir dans le coffre",
+				import: "Ajouter depuis l’ordinateur",
+				remove: "Retirer",
+				loop: "Répéter le média jusqu’à fermeture",
+				videoPicker: "Choisir la vidéo du rappel",
+				audioPicker: "Choisir l’audio du rappel",
+				noFiles: "Aucun fichier multimédia compatible trouvé dans le coffre.",
+				importFailed: "Impossible d’ajouter le média au coffre.",
+				importing: "Ajout du média…",
+			},
 			title: "Modifier la tâche",
 			sections: {
 				completions: "Achèvements",

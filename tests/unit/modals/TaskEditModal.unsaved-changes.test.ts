@@ -134,6 +134,30 @@ describe('TaskEditModal - Unsaved Changes Detection', () => {
   // Helper to wait for async operations
   const flushPromises = () => new Promise(resolve => setTimeout(resolve, 0));
 
+  describe('Reminder overlay', () => {
+    it('tracks and saves overlay edits without explicit reminders', () => {
+      modal = new TaskEditModal(mockApp, mockPlugin, { task: mockTask });
+      initializeModalFields(modal, mockTask);
+      const state = modal as any;
+      expect(state.getChanges().customFrontmatter).toBeUndefined();
+      state.reminderOverlay = { ...state.reminderOverlay, video: 'Nested/clip.mp4' };
+      expect(Object.keys(state.getChanges()).length).toBeGreaterThan(0);
+      expect(state.getChanges().customFrontmatter).toEqual({ companion_reminder_overlay: expect.objectContaining({ video: 'Nested/clip.mp4' }) });
+    });
+
+    it('gives new reminders the shared media while retaining existing overrides', () => {
+      modal = new TaskEditModal(mockApp, mockPlugin, { task: mockTask });
+      initializeModalFields(modal, mockTask);
+      const state = modal as any;
+      state.reminderOverlay = { video: 'Clips/shared.mp4' };
+      const existing = { id: 'existing', type: 'relative', relatedTo: 'scheduled', offset: '-PT5M', alert: { audio: 'Audio/custom.mp3' } };
+      state.reminders = [existing];
+      state.getActionMenuContext().setReminders([existing, { id: 'new', type: 'absolute', absoluteTime: '2026-11-29T09:00:00' }]);
+      expect(state.reminders[0]).toEqual(existing);
+      expect(state.reminders[1].alert).toEqual({ video: 'Clips/shared.mp4' });
+    });
+  });
+
   describe('Close without changes', () => {
     it('should close immediately when no changes exist', () => {
       modal = new TaskEditModal(mockApp, mockPlugin, { task: mockTask });

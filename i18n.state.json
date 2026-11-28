@@ -6576,6 +6576,62 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "817d5e7e087bf6bf14e9f8ee12f65d7635360d03"
     },
+    "modals.taskEdit.reminderOverlay.title": {
+      "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
+      "translation": "66050f625152fd5174ae19462d65eef6dea70dc7"
+    },
+    "modals.taskEdit.reminderOverlay.description": {
+      "source": "16aea01e2910785b8fc2e51b50d0cf917ccf60ab",
+      "translation": "82d4ca6efa55b2baa00b9437125f3ef53900139b"
+    },
+    "modals.taskEdit.reminderOverlay.note": {
+      "source": "e60a931d05b4b0c946dd8352025757aab61876d8",
+      "translation": "93e6a689aaf8a4b6baf9ba46fa31a2dd5780fa16"
+    },
+    "modals.taskEdit.reminderOverlay.video": {
+      "source": "61ca215bda7796ded24cad46ec74f3d7fdbea5f0",
+      "translation": "4bc9ee34574291140e0a487dcd9293f5c8cad025"
+    },
+    "modals.taskEdit.reminderOverlay.audio": {
+      "source": "fb1e17a03d34c45e19055b6c846e67affb4ca0c3",
+      "translation": "66394ef65b3e4167f130d0a98b19b6746fcc670c"
+    },
+    "modals.taskEdit.reminderOverlay.browse": {
+      "source": "f67900fed224c45ec4a427a432c55f8d9a4c2f7f",
+      "translation": "183c7b6776916a31344571aa794823decc74461c"
+    },
+    "modals.taskEdit.reminderOverlay.import": {
+      "source": "1ccd69b49b9108228b414664a20d0f182105e3d8",
+      "translation": "7a10f76a19523499fc7ae8bc0d8670ad5cb5316e"
+    },
+    "modals.taskEdit.reminderOverlay.remove": {
+      "source": "e963907dac5cd5c017869b4c96c18021c9bd058b",
+      "translation": "f78b6376e028b9f7c577e7f63c6557cb34bafce7"
+    },
+    "modals.taskEdit.reminderOverlay.loop": {
+      "source": "e351ab5fae2e3f31258faa8a3e9c2743371a903f",
+      "translation": "4baa099da60106c80842436c2a895d747168d120"
+    },
+    "modals.taskEdit.reminderOverlay.videoPicker": {
+      "source": "f8fdf3ec49f75052174d5c1817a42e622561ee8b",
+      "translation": "97818ab23fb06523eb2e795ece8e2588fca02477"
+    },
+    "modals.taskEdit.reminderOverlay.audioPicker": {
+      "source": "c645e3751da85a2d867e5f1406ff164dc057012c",
+      "translation": "8f13efc40aa51125f1edece61fc0c52cb4ba4498"
+    },
+    "modals.taskEdit.reminderOverlay.noFiles": {
+      "source": "4045c2d9c3a0f786f5dbc2f86c0da0bb7c49456d",
+      "translation": "95d0d9ef7c90a6f0fc3f9384a63c2e00cf8c6369"
+    },
+    "modals.taskEdit.reminderOverlay.importFailed": {
+      "source": "08107f00658a448214dc3efdbb1ae402d739d2df",
+      "translation": "04bcc534772b53a71666d8055902ba2470e6ea01"
+    },
+    "modals.taskEdit.reminderOverlay.importing": {
+      "source": "0e99eefed039b15f409dff4e3b7bc1d5051a85e1",
+      "translation": "6a3d12b833bc7795e571c2ed09863c664145dcc4"
+    },
     "modals.taskEdit.title": {
       "source": "8a4d4e6eb9a367d616b8a4cbfa2792068482e884",
       "translation": "be02f3392dd894bf6d897e8d076e137b6d45092e"
@@ -15557,6 +15613,62 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "87711514792bc4e059af61a9dfe3206ae697525e"
+    },
+    "modals.taskEdit.reminderOverlay.title": {
+      "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
+      "translation": "4b43725f8384bb1cd3e95df31805f70f8b8a96bf"
+    },
+    "modals.taskEdit.reminderOverlay.description": {
+      "source": "16aea01e2910785b8fc2e51b50d0cf917ccf60ab",
+      "translation": "eaa7ec6df398b614a403ec1531cb88c1af7fc72f"
+    },
+    "modals.taskEdit.reminderOverlay.note": {
+      "source": "e60a931d05b4b0c946dd8352025757aab61876d8",
+      "translation": "019e34ea9e17bf2469239e17828708c8799a9366"
+    },
+    "modals.taskEdit.reminderOverlay.video": {
+      "source": "61ca215bda7796ded24cad46ec74f3d7fdbea5f0",
+      "translation": "f186a6fdce5c5ab3794729edfd0de607ff0e05dc"
+    },
+    "modals.taskEdit.reminderOverlay.audio": {
+      "source": "fb1e17a03d34c45e19055b6c846e67affb4ca0c3",
+      "translation": "d286e1e2f605ea06ab688d82e90b7fa07b6796e8"
+    },
+    "modals.taskEdit.reminderOverlay.browse": {
+      "source": "f67900fed224c45ec4a427a432c55f8d9a4c2f7f",
+      "translation": "7d85003b85e4bea7a05cd11106f38d293e38712d"
+    },
+    "modals.taskEdit.reminderOverlay.import": {
+      "source": "1ccd69b49b9108228b414664a20d0f182105e3d8",
+      "translation": "101431f378236e8b1bf3a317f18ec61b17b9da34"
+    },
+    "modals.taskEdit.reminderOverlay.remove": {
+      "source": "e963907dac5cd5c017869b4c96c18021c9bd058b",
+      "translation": "be78bcf6d43b410d30feb1acdf86964b5dfe6970"
+    },
+    "modals.taskEdit.reminderOverlay.loop": {
+      "source": "e351ab5fae2e3f31258faa8a3e9c2743371a903f",
+      "translation": "9ea6a4808ffcd55c879868ccb0dcd0ca16cac06d"
+    },
+    "modals.taskEdit.reminderOverlay.videoPicker": {
+      "source": "f8fdf3ec49f75052174d5c1817a42e622561ee8b",
+      "translation": "445bd3b6fdfb9fd0e871ce43c4ae2cec83f2319c"
+    },
+    "modals.taskEdit.reminderOverlay.audioPicker": {
+      "source": "c645e3751da85a2d867e5f1406ff164dc057012c",
+      "translation": "69b3a9045e203de25495cc81e4adda02f550dbf7"
+    },
+    "modals.taskEdit.reminderOverlay.noFiles": {
+      "source": "4045c2d9c3a0f786f5dbc2f86c0da0bb7c49456d",
+      "translation": "ea384037d804636f2c31a80186c44c9d43c7e00c"
+    },
+    "modals.taskEdit.reminderOverlay.importFailed": {
+      "source": "08107f00658a448214dc3efdbb1ae402d739d2df",
+      "translation": "1707ddf64a944a950272d7dd0f5ca25191b3b412"
+    },
+    "modals.taskEdit.reminderOverlay.importing": {
+      "source": "0e99eefed039b15f409dff4e3b7bc1d5051a85e1",
+      "translation": "4bef5d94fdb4f767ef5310e0391b57e3c52b266c"
     },
     "modals.taskEdit.title": {
       "source": "8a4d4e6eb9a367d616b8a4cbfa2792068482e884",
@@ -24540,6 +24652,62 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "2f4d59188cb79bf19f2ef59acf7c04c0438b5870"
     },
+    "modals.taskEdit.reminderOverlay.title": {
+      "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
+      "translation": "697a1040400b3a497789bd216d714c36393bcdf4"
+    },
+    "modals.taskEdit.reminderOverlay.description": {
+      "source": "16aea01e2910785b8fc2e51b50d0cf917ccf60ab",
+      "translation": "b7284f0d82913b7c4099e620bf2295cbdcc894dd"
+    },
+    "modals.taskEdit.reminderOverlay.note": {
+      "source": "e60a931d05b4b0c946dd8352025757aab61876d8",
+      "translation": "7102332173cb3ac567fc02d6cf0dcf200acb99fc"
+    },
+    "modals.taskEdit.reminderOverlay.video": {
+      "source": "61ca215bda7796ded24cad46ec74f3d7fdbea5f0",
+      "translation": "4218a5e1f68560753ec8a00b00599fe03938c8f6"
+    },
+    "modals.taskEdit.reminderOverlay.audio": {
+      "source": "fb1e17a03d34c45e19055b6c846e67affb4ca0c3",
+      "translation": "c301896d17f493c9ca2d9702ba5a8ca2a5c00deb"
+    },
+    "modals.taskEdit.reminderOverlay.browse": {
+      "source": "f67900fed224c45ec4a427a432c55f8d9a4c2f7f",
+      "translation": "ea2efeef191776ba05fb1ad4100b4332c3141dca"
+    },
+    "modals.taskEdit.reminderOverlay.import": {
+      "source": "1ccd69b49b9108228b414664a20d0f182105e3d8",
+      "translation": "a9417f9e20514178276db6ce34da29243d3d6993"
+    },
+    "modals.taskEdit.reminderOverlay.remove": {
+      "source": "e963907dac5cd5c017869b4c96c18021c9bd058b",
+      "translation": "54ec24a19c21526ece9590a592e3f9c8964b6f5a"
+    },
+    "modals.taskEdit.reminderOverlay.loop": {
+      "source": "e351ab5fae2e3f31258faa8a3e9c2743371a903f",
+      "translation": "85f51c0de6eb902bc9492d5786d47e392b607247"
+    },
+    "modals.taskEdit.reminderOverlay.videoPicker": {
+      "source": "f8fdf3ec49f75052174d5c1817a42e622561ee8b",
+      "translation": "b7c7b39247853566e957a0bb3018f78874407e3a"
+    },
+    "modals.taskEdit.reminderOverlay.audioPicker": {
+      "source": "c645e3751da85a2d867e5f1406ff164dc057012c",
+      "translation": "b32facab715e776726d2bf53c015fcfb4e7b6d5e"
+    },
+    "modals.taskEdit.reminderOverlay.noFiles": {
+      "source": "4045c2d9c3a0f786f5dbc2f86c0da0bb7c49456d",
+      "translation": "f7d4f130e2c8f0efc4390e70e5435f3e598ed702"
+    },
+    "modals.taskEdit.reminderOverlay.importFailed": {
+      "source": "08107f00658a448214dc3efdbb1ae402d739d2df",
+      "translation": "5a7d509e7fb5d9a2053c962a05cabb5308ecb948"
+    },
+    "modals.taskEdit.reminderOverlay.importing": {
+      "source": "0e99eefed039b15f409dff4e3b7bc1d5051a85e1",
+      "translation": "17ee940dacfa2591ef97d39aba4f37ade0c80301"
+    },
     "modals.taskEdit.title": {
       "source": "8a4d4e6eb9a367d616b8a4cbfa2792068482e884",
       "translation": "898357e84ecd04bb3ff8c8faa6d87d17138a9e6f"
@@ -33521,6 +33689,62 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "78dfea59f9a794b3ce9b3a7bac3a0b0e40f62dad"
+    },
+    "modals.taskEdit.reminderOverlay.title": {
+      "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
+      "translation": "3c5fb72be28e35d3fa46e511d6b2e316ba188c90"
+    },
+    "modals.taskEdit.reminderOverlay.description": {
+      "source": "16aea01e2910785b8fc2e51b50d0cf917ccf60ab",
+      "translation": "8742b56bc1c6bce2cf12affd75136d36a6f1c3b9"
+    },
+    "modals.taskEdit.reminderOverlay.note": {
+      "source": "e60a931d05b4b0c946dd8352025757aab61876d8",
+      "translation": "fb38f95473aef5fe9a35f4ddbe739a93fd6385f0"
+    },
+    "modals.taskEdit.reminderOverlay.video": {
+      "source": "61ca215bda7796ded24cad46ec74f3d7fdbea5f0",
+      "translation": "85f053bbc1d17e7c554e1193029ddc1216b2d626"
+    },
+    "modals.taskEdit.reminderOverlay.audio": {
+      "source": "fb1e17a03d34c45e19055b6c846e67affb4ca0c3",
+      "translation": "7871ca6f62b90c9067a2dd3a16072c253858bbe0"
+    },
+    "modals.taskEdit.reminderOverlay.browse": {
+      "source": "f67900fed224c45ec4a427a432c55f8d9a4c2f7f",
+      "translation": "e816a172056f79d23eed7f5420f76dc0c43fc1c0"
+    },
+    "modals.taskEdit.reminderOverlay.import": {
+      "source": "1ccd69b49b9108228b414664a20d0f182105e3d8",
+      "translation": "d577a98339dc4cf637b107aed5e7c12aec6e3db9"
+    },
+    "modals.taskEdit.reminderOverlay.remove": {
+      "source": "e963907dac5cd5c017869b4c96c18021c9bd058b",
+      "translation": "5cbdf1fd708232abb78ea2f8bc3cbfd907573b43"
+    },
+    "modals.taskEdit.reminderOverlay.loop": {
+      "source": "e351ab5fae2e3f31258faa8a3e9c2743371a903f",
+      "translation": "5dd65f7eca77e121148c031be7229f34e56143a0"
+    },
+    "modals.taskEdit.reminderOverlay.videoPicker": {
+      "source": "f8fdf3ec49f75052174d5c1817a42e622561ee8b",
+      "translation": "5c3380d4f99a5db47a75e227d386c4b4f66569ed"
+    },
+    "modals.taskEdit.reminderOverlay.audioPicker": {
+      "source": "c645e3751da85a2d867e5f1406ff164dc057012c",
+      "translation": "e350a80c7943b4f5d8b6cfd3efaa5091c9b3ce4f"
+    },
+    "modals.taskEdit.reminderOverlay.noFiles": {
+      "source": "4045c2d9c3a0f786f5dbc2f86c0da0bb7c49456d",
+      "translation": "e7902736288537f9eb9e6031169fca0b9ceb6fec"
+    },
+    "modals.taskEdit.reminderOverlay.importFailed": {
+      "source": "08107f00658a448214dc3efdbb1ae402d739d2df",
+      "translation": "8f6fa55cc8292b1e699fd2f876a2a46c655353d5"
+    },
+    "modals.taskEdit.reminderOverlay.importing": {
+      "source": "0e99eefed039b15f409dff4e3b7bc1d5051a85e1",
+      "translation": "f2caf5d48d67b0b0b545f9e35c6464c8813fd5d5"
     },
     "modals.taskEdit.title": {
       "source": "8a4d4e6eb9a367d616b8a4cbfa2792068482e884",
@@ -42504,6 +42728,62 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "29b76fec525064c87402ef7312240ee6930e324e"
     },
+    "modals.taskEdit.reminderOverlay.title": {
+      "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
+      "translation": "640e0a323f320039e804bfadcb623c078f2989af"
+    },
+    "modals.taskEdit.reminderOverlay.description": {
+      "source": "16aea01e2910785b8fc2e51b50d0cf917ccf60ab",
+      "translation": "48fcfa02fa781483f9d60ef3f30fe6f41d2a2753"
+    },
+    "modals.taskEdit.reminderOverlay.note": {
+      "source": "e60a931d05b4b0c946dd8352025757aab61876d8",
+      "translation": "d6e5c92c895dde51427e35995499bed416539ddd"
+    },
+    "modals.taskEdit.reminderOverlay.video": {
+      "source": "61ca215bda7796ded24cad46ec74f3d7fdbea5f0",
+      "translation": "cb0c789a373be5b92d5c9601503e9a0c7be988c8"
+    },
+    "modals.taskEdit.reminderOverlay.audio": {
+      "source": "fb1e17a03d34c45e19055b6c846e67affb4ca0c3",
+      "translation": "1458bf5cf4ae71fcfbb1e76d5e1ae03f0f8d2ced"
+    },
+    "modals.taskEdit.reminderOverlay.browse": {
+      "source": "f67900fed224c45ec4a427a432c55f8d9a4c2f7f",
+      "translation": "ade3b9bfe464cac1a8ed54aa799a64f8c8ebc20f"
+    },
+    "modals.taskEdit.reminderOverlay.import": {
+      "source": "1ccd69b49b9108228b414664a20d0f182105e3d8",
+      "translation": "653d9d0034004fd609e49fd1e109e1af312dc0e2"
+    },
+    "modals.taskEdit.reminderOverlay.remove": {
+      "source": "e963907dac5cd5c017869b4c96c18021c9bd058b",
+      "translation": "11f2aa43b254fefb50a880378a3381183c537e47"
+    },
+    "modals.taskEdit.reminderOverlay.loop": {
+      "source": "e351ab5fae2e3f31258faa8a3e9c2743371a903f",
+      "translation": "d144d0cf68c86d03fe3604ecf5e450fca8a5e603"
+    },
+    "modals.taskEdit.reminderOverlay.videoPicker": {
+      "source": "f8fdf3ec49f75052174d5c1817a42e622561ee8b",
+      "translation": "a94b9192ab3e58ee45d6de87f22886b24b403898"
+    },
+    "modals.taskEdit.reminderOverlay.audioPicker": {
+      "source": "c645e3751da85a2d867e5f1406ff164dc057012c",
+      "translation": "ecca991106916f46e87d6f0bf69257ff8ec2df7f"
+    },
+    "modals.taskEdit.reminderOverlay.noFiles": {
+      "source": "4045c2d9c3a0f786f5dbc2f86c0da0bb7c49456d",
+      "translation": "63f4029cda7587fba5bee7caab163d96ccd0096a"
+    },
+    "modals.taskEdit.reminderOverlay.importFailed": {
+      "source": "08107f00658a448214dc3efdbb1ae402d739d2df",
+      "translation": "4ddc6261443b82798224f0384283965e398747ad"
+    },
+    "modals.taskEdit.reminderOverlay.importing": {
+      "source": "0e99eefed039b15f409dff4e3b7bc1d5051a85e1",
+      "translation": "5b62b72b137585068b7262ab4e57fae0de041f34"
+    },
     "modals.taskEdit.title": {
       "source": "8a4d4e6eb9a367d616b8a4cbfa2792068482e884",
       "translation": "f937c6e3ab68662a7dd9e7d0cfc306125cbb40c7"
@@ -51485,6 +51765,62 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "f00ea70346ed82a9afdc8e2d4805a59fb7abc0dd"
+    },
+    "modals.taskEdit.reminderOverlay.title": {
+      "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
+      "translation": "30267d48b2afaad8ee2ce1449ee72eafdf16a91f"
+    },
+    "modals.taskEdit.reminderOverlay.description": {
+      "source": "16aea01e2910785b8fc2e51b50d0cf917ccf60ab",
+      "translation": "51b3b1f9af50d4ca0aa4acef64c456c729f80a2a"
+    },
+    "modals.taskEdit.reminderOverlay.note": {
+      "source": "e60a931d05b4b0c946dd8352025757aab61876d8",
+      "translation": "719498d6ceae6fe5faeeb3bc023c9965128af1bb"
+    },
+    "modals.taskEdit.reminderOverlay.video": {
+      "source": "61ca215bda7796ded24cad46ec74f3d7fdbea5f0",
+      "translation": "125d0915732069b0cb8f19fa42465b0911d6e495"
+    },
+    "modals.taskEdit.reminderOverlay.audio": {
+      "source": "fb1e17a03d34c45e19055b6c846e67affb4ca0c3",
+      "translation": "37a8815a84faff626f15b674599d0e72414e312a"
+    },
+    "modals.taskEdit.reminderOverlay.browse": {
+      "source": "f67900fed224c45ec4a427a432c55f8d9a4c2f7f",
+      "translation": "018ecaaa1905e89c023445ceb87acb2fdc172269"
+    },
+    "modals.taskEdit.reminderOverlay.import": {
+      "source": "1ccd69b49b9108228b414664a20d0f182105e3d8",
+      "translation": "3d58c97ab2a76d10d58f0f9dd30b0cfe2f0eee6b"
+    },
+    "modals.taskEdit.reminderOverlay.remove": {
+      "source": "e963907dac5cd5c017869b4c96c18021c9bd058b",
+      "translation": "4bd4ea834263041f15d7f587362b519a1afb60e0"
+    },
+    "modals.taskEdit.reminderOverlay.loop": {
+      "source": "e351ab5fae2e3f31258faa8a3e9c2743371a903f",
+      "translation": "769d219baa5947baab3bafcfcde975d47c75dccb"
+    },
+    "modals.taskEdit.reminderOverlay.videoPicker": {
+      "source": "f8fdf3ec49f75052174d5c1817a42e622561ee8b",
+      "translation": "0c9fa4efaa4b4c22122d71ff91711c3ca6e2c497"
+    },
+    "modals.taskEdit.reminderOverlay.audioPicker": {
+      "source": "c645e3751da85a2d867e5f1406ff164dc057012c",
+      "translation": "a0d21f65607ed252b6af65191f341b95c9bf6e2d"
+    },
+    "modals.taskEdit.reminderOverlay.noFiles": {
+      "source": "4045c2d9c3a0f786f5dbc2f86c0da0bb7c49456d",
+      "translation": "32a6feffe42cc9cea6bf6ec5b77c0a3bdb165421"
+    },
+    "modals.taskEdit.reminderOverlay.importFailed": {
+      "source": "08107f00658a448214dc3efdbb1ae402d739d2df",
+      "translation": "b0ad8e5907e7aefc2576a6400df593f42cb62853"
+    },
+    "modals.taskEdit.reminderOverlay.importing": {
+      "source": "0e99eefed039b15f409dff4e3b7bc1d5051a85e1",
+      "translation": "a64802d6864a7fa8b07af700105e27fccc2abb90"
     },
     "modals.taskEdit.title": {
       "source": "8a4d4e6eb9a367d616b8a4cbfa2792068482e884",
@@ -60468,6 +60804,62 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "8af9717d885fdfbe22be13484650545bf4ff634a"
     },
+    "modals.taskEdit.reminderOverlay.title": {
+      "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
+      "translation": "db21a5f99f9ae8d638a954402e5a96250c71f220"
+    },
+    "modals.taskEdit.reminderOverlay.description": {
+      "source": "16aea01e2910785b8fc2e51b50d0cf917ccf60ab",
+      "translation": "87463c0382510da955d7a22fc8c708c2c9b3a3a3"
+    },
+    "modals.taskEdit.reminderOverlay.note": {
+      "source": "e60a931d05b4b0c946dd8352025757aab61876d8",
+      "translation": "372b6ef67e4a657acc432b930799fbb919381a80"
+    },
+    "modals.taskEdit.reminderOverlay.video": {
+      "source": "61ca215bda7796ded24cad46ec74f3d7fdbea5f0",
+      "translation": "8c8d029238588ad655792e57d472b64ab7c7ef46"
+    },
+    "modals.taskEdit.reminderOverlay.audio": {
+      "source": "fb1e17a03d34c45e19055b6c846e67affb4ca0c3",
+      "translation": "7a42b80501b0be9281e578e42943d1d348d070d7"
+    },
+    "modals.taskEdit.reminderOverlay.browse": {
+      "source": "f67900fed224c45ec4a427a432c55f8d9a4c2f7f",
+      "translation": "8cba9d75ce42bd8030355774224a987402a12754"
+    },
+    "modals.taskEdit.reminderOverlay.import": {
+      "source": "1ccd69b49b9108228b414664a20d0f182105e3d8",
+      "translation": "4cf54993a7e62f4c1bfaa0d759d4a1796ffafca3"
+    },
+    "modals.taskEdit.reminderOverlay.remove": {
+      "source": "e963907dac5cd5c017869b4c96c18021c9bd058b",
+      "translation": "9c7449bfd16b63a01f452839e46809c66fd1ec27"
+    },
+    "modals.taskEdit.reminderOverlay.loop": {
+      "source": "e351ab5fae2e3f31258faa8a3e9c2743371a903f",
+      "translation": "dca8b0cfa27ce518979b9f4c2bbff8809e45ecbc"
+    },
+    "modals.taskEdit.reminderOverlay.videoPicker": {
+      "source": "f8fdf3ec49f75052174d5c1817a42e622561ee8b",
+      "translation": "ef3c373314698e9152994dc8416b571568bb7bd2"
+    },
+    "modals.taskEdit.reminderOverlay.audioPicker": {
+      "source": "c645e3751da85a2d867e5f1406ff164dc057012c",
+      "translation": "8ca716835a157899675592cca8769cf467ad94ab"
+    },
+    "modals.taskEdit.reminderOverlay.noFiles": {
+      "source": "4045c2d9c3a0f786f5dbc2f86c0da0bb7c49456d",
+      "translation": "ee87915374e62e3cd310f06cc1641984353a4bab"
+    },
+    "modals.taskEdit.reminderOverlay.importFailed": {
+      "source": "08107f00658a448214dc3efdbb1ae402d739d2df",
+      "translation": "eaf24652042e750312493f557c545e2b1bcb220b"
+    },
+    "modals.taskEdit.reminderOverlay.importing": {
+      "source": "0e99eefed039b15f409dff4e3b7bc1d5051a85e1",
+      "translation": "54027b865de6e3fb259ddecaeae8b7e98fab7261"
+    },
     "modals.taskEdit.title": {
       "source": "8a4d4e6eb9a367d616b8a4cbfa2792068482e884",
       "translation": "d928b6f60bfea2fe71815b9ef0a16da98290e3e1"
@@ -69449,6 +69841,62 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "8e67f33a131f7f3c24120029cecd0cceb97a8468"
+    },
+    "modals.taskEdit.reminderOverlay.title": {
+      "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
+      "translation": "18757c530571e91f1bc9d4b9d67d5e7461001007"
+    },
+    "modals.taskEdit.reminderOverlay.description": {
+      "source": "16aea01e2910785b8fc2e51b50d0cf917ccf60ab",
+      "translation": "6e29c9dabaf60384cf35f7777012ae6bedfeead1"
+    },
+    "modals.taskEdit.reminderOverlay.note": {
+      "source": "e60a931d05b4b0c946dd8352025757aab61876d8",
+      "translation": "c1996b1a29615383a2e6c96d362f237c893c4cfa"
+    },
+    "modals.taskEdit.reminderOverlay.video": {
+      "source": "61ca215bda7796ded24cad46ec74f3d7fdbea5f0",
+      "translation": "436893584feb296401bf9fb1d0aa48c34901a32e"
+    },
+    "modals.taskEdit.reminderOverlay.audio": {
+      "source": "fb1e17a03d34c45e19055b6c846e67affb4ca0c3",
+      "translation": "1ccf2e3ef0b03328a9e3f6ad405ba67601e51148"
+    },
+    "modals.taskEdit.reminderOverlay.browse": {
+      "source": "f67900fed224c45ec4a427a432c55f8d9a4c2f7f",
+      "translation": "673d9340f8608fff79918101084bf62eb29b8409"
+    },
+    "modals.taskEdit.reminderOverlay.import": {
+      "source": "1ccd69b49b9108228b414664a20d0f182105e3d8",
+      "translation": "95c27465993be24c3a980aacc077d2ae96d71e9a"
+    },
+    "modals.taskEdit.reminderOverlay.remove": {
+      "source": "e963907dac5cd5c017869b4c96c18021c9bd058b",
+      "translation": "2f752c005ec521940cd977683a49c605583b1cad"
+    },
+    "modals.taskEdit.reminderOverlay.loop": {
+      "source": "e351ab5fae2e3f31258faa8a3e9c2743371a903f",
+      "translation": "592f54278444867cb640d63ab694b15f12ec757d"
+    },
+    "modals.taskEdit.reminderOverlay.videoPicker": {
+      "source": "f8fdf3ec49f75052174d5c1817a42e622561ee8b",
+      "translation": "7ed921890542da0141b7ed06f329751a238f489d"
+    },
+    "modals.taskEdit.reminderOverlay.audioPicker": {
+      "source": "c645e3751da85a2d867e5f1406ff164dc057012c",
+      "translation": "194324451064c8aeb2293ed67dcbdaaa68a4cf4b"
+    },
+    "modals.taskEdit.reminderOverlay.noFiles": {
+      "source": "4045c2d9c3a0f786f5dbc2f86c0da0bb7c49456d",
+      "translation": "dbb19de1e31c831f4591410855553ba6c6d2fc97"
+    },
+    "modals.taskEdit.reminderOverlay.importFailed": {
+      "source": "08107f00658a448214dc3efdbb1ae402d739d2df",
+      "translation": "d0db9e974d98d7008170d16c252907ebe0a3e080"
+    },
+    "modals.taskEdit.reminderOverlay.importing": {
+      "source": "0e99eefed039b15f409dff4e3b7bc1d5051a85e1",
+      "translation": "42327b47d698c8c519723db7ec750510cbb2b984"
     },
     "modals.taskEdit.title": {
       "source": "8a4d4e6eb9a367d616b8a4cbfa2792068482e884",
