@@ -2585,6 +2585,7 @@ export const ko: TranslationTree = {
 		},
 		taskEdit: {
 			timeEstimate: {
+				days: "일",
 				label: "예상 시간",
 				hours: "시간",
 				minutes: "분",

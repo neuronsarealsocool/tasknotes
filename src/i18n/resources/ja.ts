@@ -2601,6 +2601,7 @@ export const ja: TranslationTree = {
 		},
 		taskEdit: {
 			timeEstimate: {
+				days: "日",
 				label: "見積もり時間",
 				hours: "時間",
 				minutes: "分",

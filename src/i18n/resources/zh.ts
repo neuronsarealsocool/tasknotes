@@ -2601,6 +2601,7 @@ export const zh: TranslationTree = {
 		},
 		taskEdit: {
 			timeEstimate: {
+				days: "天",
 				label: "预计用时",
 				hours: "小时",
 				minutes: "分钟",

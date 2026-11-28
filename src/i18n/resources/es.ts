@@ -2601,6 +2601,7 @@ export const es: TranslationTree = {
 		},
 		taskEdit: {
 			timeEstimate: {
+				days: "Días",
 				label: "Tiempo estimado",
 				hours: "Horas",
 				minutes: "Minutos",

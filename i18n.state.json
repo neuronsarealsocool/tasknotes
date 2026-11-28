@@ -6576,6 +6576,10 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "817d5e7e087bf6bf14e9f8ee12f65d7635360d03"
     },
+    "modals.taskEdit.timeEstimate.days": {
+      "source": "f6bb0f468a8569c67b3d6826e57e62c5500c3681",
+      "translation": "e94f59f397aca306184d7d6842b3553164d47c27"
+    },
     "modals.taskEdit.timeEstimate.label": {
       "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
       "translation": "fd0f1801b06e36abfdea42ad8e1211047831a5eb"
@@ -15625,6 +15629,10 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "87711514792bc4e059af61a9dfe3206ae697525e"
+    },
+    "modals.taskEdit.timeEstimate.days": {
+      "source": "f6bb0f468a8569c67b3d6826e57e62c5500c3681",
+      "translation": "60e369dab9e9e380db6d6ac43a7afb6102155dfa"
     },
     "modals.taskEdit.timeEstimate.label": {
       "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
@@ -24676,6 +24684,10 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "2f4d59188cb79bf19f2ef59acf7c04c0438b5870"
     },
+    "modals.taskEdit.timeEstimate.days": {
+      "source": "f6bb0f468a8569c67b3d6826e57e62c5500c3681",
+      "translation": "57960dfb40d7f639d77082fdbf1f2b699a303a9e"
+    },
     "modals.taskEdit.timeEstimate.label": {
       "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
       "translation": "b6649073cebc8db35b95f4b15e322d46c24b1589"
@@ -33725,6 +33737,10 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "78dfea59f9a794b3ce9b3a7bac3a0b0e40f62dad"
+    },
+    "modals.taskEdit.timeEstimate.days": {
+      "source": "f6bb0f468a8569c67b3d6826e57e62c5500c3681",
+      "translation": "15917f3b32616f3c61f1bd69a435a449c35fa12d"
     },
     "modals.taskEdit.timeEstimate.label": {
       "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
@@ -42776,6 +42792,10 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "29b76fec525064c87402ef7312240ee6930e324e"
     },
+    "modals.taskEdit.timeEstimate.days": {
+      "source": "f6bb0f468a8569c67b3d6826e57e62c5500c3681",
+      "translation": "06cf3e90de6e3c368ccf6dbbf63d1ebb33a4a668"
+    },
     "modals.taskEdit.timeEstimate.label": {
       "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
       "translation": "4a493bbd77dca07d62f6e34e46c0cdcb14ec1636"
@@ -51825,6 +51845,10 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "f00ea70346ed82a9afdc8e2d4805a59fb7abc0dd"
+    },
+    "modals.taskEdit.timeEstimate.days": {
+      "source": "f6bb0f468a8569c67b3d6826e57e62c5500c3681",
+      "translation": "aa798789fff6d7ed5d80c8d3642c35e294828f84"
     },
     "modals.taskEdit.timeEstimate.label": {
       "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
@@ -60876,6 +60900,10 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "8af9717d885fdfbe22be13484650545bf4ff634a"
     },
+    "modals.taskEdit.timeEstimate.days": {
+      "source": "f6bb0f468a8569c67b3d6826e57e62c5500c3681",
+      "translation": "46a137861595e31db21272711e173aeb76ac2af2"
+    },
     "modals.taskEdit.timeEstimate.label": {
       "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
       "translation": "81835bd32a22d0011a773d5589a017983d835f1a"
@@ -69925,6 +69953,10 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "8e67f33a131f7f3c24120029cecd0cceb97a8468"
+    },
+    "modals.taskEdit.timeEstimate.days": {
+      "source": "f6bb0f468a8569c67b3d6826e57e62c5500c3681",
+      "translation": "c3304d1e49e3eaa7072ba35285041ebb452a0c0d"
     },
     "modals.taskEdit.timeEstimate.label": {
       "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",

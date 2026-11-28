@@ -1,10 +1,13 @@
 import { Setting } from "obsidian";
 
 export interface TaskEditTimeEstimateControl {
-	hours: HTMLSelectElement;
-	minutes: HTMLSelectElement;
+	days: HTMLInputElement;
+	hours: HTMLInputElement;
+	minutes: HTMLInputElement;
 	setValue: (totalMinutes: number) => void;
 }
+
+let nextEstimateId = 0;
 
 export function createTaskEditTimeEstimateField(options: {
 	container: HTMLElement;
@@ -16,32 +19,61 @@ export function createTaskEditTimeEstimateField(options: {
 		options.translate("modals.taskEdit.timeEstimate.label")
 	);
 	setting.settingEl.addClass("tn-task-edit-time-estimate");
-	const addSelect = (name: string, maximum: number): HTMLSelectElement => {
+	const id = `tn-time-estimate-${Date.now()}-${++nextEstimateId}`;
+	const addInput = (unit: string, name: string, maximum: number): HTMLInputElement => {
 		const label = setting.controlEl.createEl("label", {
 			cls: "tn-task-edit-time-estimate__unit",
 		});
 		label.createSpan({ text: name });
-		const select = label.createEl("select", { cls: "dropdown" });
+		const input = label.createEl("input", { type: "number" });
+		input.min = "0";
+		input.step = "1";
+		input.inputMode = "numeric";
+		input.setAttribute("list", `${id}-${unit}`);
+		const choices = label.createEl("datalist", { attr: { id: `${id}-${unit}` } });
 		for (let value = 0; value <= maximum; value++) {
-			select.createEl("option", { value: String(value), text: String(value) });
+			choices.createEl("option", { value: String(value) });
 		}
-		return select;
+		return input;
 	};
-	const hours = addSelect(options.translate("modals.taskEdit.timeEstimate.hours"), 99);
-	const minutes = addSelect(options.translate("modals.taskEdit.timeEstimate.minutes"), 59);
+	const days = addInput("days", options.translate("modals.taskEdit.timeEstimate.days"), 30);
+	const hours = addInput("hours", options.translate("modals.taskEdit.timeEstimate.hours"), 23);
+	const minutes = addInput(
+		"minutes",
+		options.translate("modals.taskEdit.timeEstimate.minutes"),
+		59
+	);
+	let lastValue = 0;
 	const setValue = (value: number) => {
-		const total = Number.isFinite(value) ? Math.max(0, Math.trunc(value)) : 0;
-		const hourValue = String(Math.floor(total / 60));
-		// Keep estimates longer than the normal dropdown range editable without truncating them.
-		if (!Array.from(hours.options).some((option) => option.value === hourValue)) {
-			hours.createEl("option", { value: hourValue, text: hourValue });
-		}
-		hours.value = hourValue;
+		const total = Number.isSafeInteger(Math.trunc(value)) ? Math.max(0, Math.trunc(value)) : 0;
+		lastValue = total;
+		days.value = String(Math.floor(total / 1440));
+		hours.value = String(Math.floor((total % 1440) / 60));
 		minutes.value = String(total % 60);
 	};
 	setValue(options.value);
-	const onChange = () => options.onChange(Number(hours.value) * 60 + Number(minutes.value));
-	hours.addEventListener("change", onChange);
-	minutes.addEventListener("change", onChange);
-	return { hours, minutes, setValue };
+	const update = (normalize: boolean) => {
+		const inputs = [days, hours, minutes];
+		const values = inputs.map((input) => Number(input.value));
+		const total = values[0] * 1440 + values[1] * 60 + values[2];
+		if (
+			inputs.some((input) => input.validity.badInput) ||
+			values.some((value) => !Number.isSafeInteger(value) || value < 0) ||
+			!Number.isSafeInteger(total)
+		) {
+			if (normalize) setValue(lastValue);
+			return;
+		}
+		if (total !== lastValue) {
+			lastValue = total;
+			options.onChange(total);
+		}
+		if (normalize) setValue(total);
+	};
+	for (const input of [days, hours, minutes]) {
+		input.addEventListener("input", () => update(false));
+		input.addEventListener("change", () => update(true));
+		input.addEventListener("blur", () => update(true));
+	}
+	return { days, hours, minutes, setValue };
 }

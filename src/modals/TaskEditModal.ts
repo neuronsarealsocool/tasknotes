@@ -93,8 +93,8 @@ export class TaskEditModal extends TaskModal {
 
 	protected focusNextField(): boolean {
 		if (!this.contextsInput && !this.tagsInput && this.timeEstimateControl) {
-			const hours = this.timeEstimateControl.hours;
-			window.setTimeout(() => hours.focus(), 50);
+			const days = this.timeEstimateControl.days;
+			window.setTimeout(() => days.focus(), 50);
 			return true;
 		}
 		return super.focusNextField();
