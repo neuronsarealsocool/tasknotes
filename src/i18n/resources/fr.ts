@@ -2600,6 +2600,11 @@ export const fr: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			timeEstimate: {
+				label: "Durée estimée",
+				hours: "Heures",
+				minutes: "Minutes",
+			},
 			reminderOverlay: {
 				title: "Superposition du rappel",
 				description: "Les modifications s’appliquent à tous les rappels de cette tâche.",

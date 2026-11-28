@@ -2584,6 +2584,11 @@ export const ko: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			timeEstimate: {
+				label: "예상 시간",
+				hours: "시간",
+				minutes: "분",
+			},
 			reminderOverlay: {
 				title: "알림 오버레이",
 				description: "변경 사항은 이 작업의 모든 알림에 적용됩니다.",

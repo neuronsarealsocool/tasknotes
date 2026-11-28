@@ -2600,6 +2600,11 @@ export const ru: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			timeEstimate: {
+				label: "Оценка времени",
+				hours: "Часы",
+				minutes: "Минуты",
+			},
 			reminderOverlay: {
 				title: "Оверлей напоминания",
 				description: "Изменения применяются ко всем напоминаниям этой задачи.",

@@ -2760,6 +2760,11 @@ export const en: TranslationTree = {
 			},
 		},
 		taskEdit: {
+			timeEstimate: {
+				label: "Time estimate",
+				hours: "Hours",
+				minutes: "Minutes",
+			},
 			reminderOverlay: {
 				title: "Reminder overlay",
 				description: "Changes apply to all reminders for this task.",

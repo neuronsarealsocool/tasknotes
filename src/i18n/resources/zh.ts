@@ -2600,6 +2600,11 @@ export const zh: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			timeEstimate: {
+				label: "预计用时",
+				hours: "小时",
+				minutes: "分钟",
+			},
 			reminderOverlay: {
 				title: "提醒叠加层",
 				description: "更改将应用于此任务的所有提醒。",

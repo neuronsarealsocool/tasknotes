@@ -2600,6 +2600,11 @@ export const ja: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			timeEstimate: {
+				label: "見積もり時間",
+				hours: "時間",
+				minutes: "分",
+			},
 			reminderOverlay: {
 				title: "リマインダーのオーバーレイ",
 				description: "変更はこのタスクのすべてのリマインダーに適用されます。",

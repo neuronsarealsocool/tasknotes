@@ -1672,3 +1672,23 @@ body.is-mobile .tasknotes-plugin .task-project-item--task-card .task-project-rem
 	width: 100%;
 	min-width: 0;
 }
+
+.tasknotes-plugin .tn-task-edit-time-estimate .setting-item-control {
+	min-width: 0;
+	gap: var(--size-4-3);
+	flex-wrap: wrap;
+}
+
+.tasknotes-plugin .tn-task-edit-time-estimate__unit {
+	display: flex;
+	flex-direction: column;
+	gap: var(--size-4-1);
+	min-width: 0;
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+}
+
+.tasknotes-plugin .tn-task-edit-time-estimate__unit select {
+	min-width: 4.5rem;
+	max-width: 100%;
+}

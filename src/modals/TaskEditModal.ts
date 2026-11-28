@@ -29,6 +29,10 @@ import { buildTaskEditFormStateFromTask } from "./taskEditFormState";
 import { applyTaskEditSubtaskChanges, hasTaskEditSubtaskChanges } from "./taskEditSubtasks";
 import { createTaskNotesLogger } from "../utils/tasknotesLogger";
 import { inferInclusiveDateRangeMinutes } from "../utils/naturalLanguageDateRange";
+import {
+	createTaskEditTimeEstimateField,
+	type TaskEditTimeEstimateControl,
+} from "./taskEditTimeEstimateField";
 
 const tasknotesLogger = createTaskNotesLogger({ tag: "Modals/TaskEditModal" });
 
@@ -56,6 +60,7 @@ export class TaskEditModal extends TaskModal {
 	private reminderOverlay: ReminderOverlay = initialReminderOverlay([], undefined);
 	private initialOverlay: ReminderOverlay = this.reminderOverlay;
 	private overlayEditor: TaskReminderOverlayEditor | undefined = undefined;
+	private timeEstimateControl: TaskEditTimeEstimateControl | undefined = undefined;
 
 	constructor(app: App, plugin: TaskNotesPlugin, options: TaskEditOptions) {
 		super(app, plugin);
@@ -73,6 +78,26 @@ export class TaskEditModal extends TaskModal {
 
 	protected isEditMode(): boolean {
 		return true;
+	}
+
+	protected createTimeEstimateField(container: HTMLElement): void {
+		this.timeEstimateControl = createTaskEditTimeEstimateField({
+			container,
+			value: this.timeEstimate,
+			translate: (key) => this.t(key),
+			onChange: (value) => {
+				this.timeEstimate = value;
+			},
+		});
+	}
+
+	protected focusNextField(): boolean {
+		if (!this.contextsInput && !this.tagsInput && this.timeEstimateControl) {
+			const hours = this.timeEstimateControl.hours;
+			window.setTimeout(() => hours.focus(), 50);
+			return true;
+		}
+		return super.focusNextField();
 	}
 
 	protected focusTitleInput(): void {
@@ -93,9 +118,7 @@ export class TaskEditModal extends TaskModal {
 		}
 
 		this.timeEstimate = inferredMinutes;
-		if (this.timeEstimateInput) {
-			this.timeEstimateInput.value = String(inferredMinutes);
-		}
+		this.timeEstimateControl?.setValue(inferredMinutes);
 	}
 
 	async initializeFormData(): Promise<void> {

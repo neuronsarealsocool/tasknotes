@@ -2602,6 +2602,11 @@ export const pt: TranslationTree = {
 			}
 		},
 		taskEdit: {
+			timeEstimate: {
+				label: "Tempo estimado",
+				hours: "Horas",
+				minutes: "Minutos",
+			},
 			reminderOverlay: {
 				title: "Sobreposição do lembrete",
 				description: "As alterações aplicam-se a todos os lembretes desta tarefa.",

@@ -6576,6 +6576,18 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "817d5e7e087bf6bf14e9f8ee12f65d7635360d03"
     },
+    "modals.taskEdit.timeEstimate.label": {
+      "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
+      "translation": "fd0f1801b06e36abfdea42ad8e1211047831a5eb"
+    },
+    "modals.taskEdit.timeEstimate.hours": {
+      "source": "9e25a34e635a123f8958bbe26e7c4843278597fb",
+      "translation": "f3bf6effbbacc8ca8eb72b4d4f8fbe8388f8306b"
+    },
+    "modals.taskEdit.timeEstimate.minutes": {
+      "source": "092f99ea11a34a8490e7a767a83a42fc45634f82",
+      "translation": "497af2bfa63344f4a683373261c910cf2fe077ba"
+    },
     "modals.taskEdit.reminderOverlay.title": {
       "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
       "translation": "66050f625152fd5174ae19462d65eef6dea70dc7"
@@ -15613,6 +15625,18 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "87711514792bc4e059af61a9dfe3206ae697525e"
+    },
+    "modals.taskEdit.timeEstimate.label": {
+      "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
+      "translation": "b97f57502fbee43f5b5833d78c55dd6896662066"
+    },
+    "modals.taskEdit.timeEstimate.hours": {
+      "source": "9e25a34e635a123f8958bbe26e7c4843278597fb",
+      "translation": "4d653200fad78885e82b0c6564aa0ae5a2e879cf"
+    },
+    "modals.taskEdit.timeEstimate.minutes": {
+      "source": "092f99ea11a34a8490e7a767a83a42fc45634f82",
+      "translation": "ef5a56c67aca02a3afb225e29cf69e9340502274"
     },
     "modals.taskEdit.reminderOverlay.title": {
       "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
@@ -24652,6 +24676,18 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "2f4d59188cb79bf19f2ef59acf7c04c0438b5870"
     },
+    "modals.taskEdit.timeEstimate.label": {
+      "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
+      "translation": "b6649073cebc8db35b95f4b15e322d46c24b1589"
+    },
+    "modals.taskEdit.timeEstimate.hours": {
+      "source": "9e25a34e635a123f8958bbe26e7c4843278597fb",
+      "translation": "b4448c06daab76084a4564b3d58553bcc1a572e2"
+    },
+    "modals.taskEdit.timeEstimate.minutes": {
+      "source": "092f99ea11a34a8490e7a767a83a42fc45634f82",
+      "translation": "092f99ea11a34a8490e7a767a83a42fc45634f82"
+    },
     "modals.taskEdit.reminderOverlay.title": {
       "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
       "translation": "697a1040400b3a497789bd216d714c36393bcdf4"
@@ -33689,6 +33725,18 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "78dfea59f9a794b3ce9b3a7bac3a0b0e40f62dad"
+    },
+    "modals.taskEdit.timeEstimate.label": {
+      "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
+      "translation": "0d783e09816d5fb09b1f2848a52b12f5bf13df5c"
+    },
+    "modals.taskEdit.timeEstimate.hours": {
+      "source": "9e25a34e635a123f8958bbe26e7c4843278597fb",
+      "translation": "09558b2cc685ab82d5671e8a9fcfeea043d4d910"
+    },
+    "modals.taskEdit.timeEstimate.minutes": {
+      "source": "092f99ea11a34a8490e7a767a83a42fc45634f82",
+      "translation": "0d7416e2e22207b2c85fa5f0fd248730d22518cf"
     },
     "modals.taskEdit.reminderOverlay.title": {
       "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
@@ -42728,6 +42776,18 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "29b76fec525064c87402ef7312240ee6930e324e"
     },
+    "modals.taskEdit.timeEstimate.label": {
+      "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
+      "translation": "4a493bbd77dca07d62f6e34e46c0cdcb14ec1636"
+    },
+    "modals.taskEdit.timeEstimate.hours": {
+      "source": "9e25a34e635a123f8958bbe26e7c4843278597fb",
+      "translation": "6c35133c478b7a12d4bc440d31b80747e98d651d"
+    },
+    "modals.taskEdit.timeEstimate.minutes": {
+      "source": "092f99ea11a34a8490e7a767a83a42fc45634f82",
+      "translation": "0b877b72141806d645b4e4e963e3d1a3df50c10a"
+    },
     "modals.taskEdit.reminderOverlay.title": {
       "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
       "translation": "640e0a323f320039e804bfadcb623c078f2989af"
@@ -51765,6 +51825,18 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "f00ea70346ed82a9afdc8e2d4805a59fb7abc0dd"
+    },
+    "modals.taskEdit.timeEstimate.label": {
+      "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
+      "translation": "8cdd425c91fd3e84f4470900d2e2bc6d350ceba3"
+    },
+    "modals.taskEdit.timeEstimate.hours": {
+      "source": "9e25a34e635a123f8958bbe26e7c4843278597fb",
+      "translation": "4d653200fad78885e82b0c6564aa0ae5a2e879cf"
+    },
+    "modals.taskEdit.timeEstimate.minutes": {
+      "source": "092f99ea11a34a8490e7a767a83a42fc45634f82",
+      "translation": "ef5a56c67aca02a3afb225e29cf69e9340502274"
     },
     "modals.taskEdit.reminderOverlay.title": {
       "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
@@ -60804,6 +60876,18 @@
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "8af9717d885fdfbe22be13484650545bf4ff634a"
     },
+    "modals.taskEdit.timeEstimate.label": {
+      "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
+      "translation": "81835bd32a22d0011a773d5589a017983d835f1a"
+    },
+    "modals.taskEdit.timeEstimate.hours": {
+      "source": "9e25a34e635a123f8958bbe26e7c4843278597fb",
+      "translation": "ff8cc81cfbb7b741d0bcd23c3b3c28a580a10566"
+    },
+    "modals.taskEdit.timeEstimate.minutes": {
+      "source": "092f99ea11a34a8490e7a767a83a42fc45634f82",
+      "translation": "b571ae10fad2cd347bd32e2430f5868cb1c9551e"
+    },
     "modals.taskEdit.reminderOverlay.title": {
       "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
       "translation": "db21a5f99f9ae8d638a954402e5a96250c71f220"
@@ -69841,6 +69925,18 @@
     "modals.taskCreation.notices.openCreatedTaskFailure": {
       "source": "b9ed44db8c18079e4742b48cedfc440dd3a502af",
       "translation": "8e67f33a131f7f3c24120029cecd0cceb97a8468"
+    },
+    "modals.taskEdit.timeEstimate.label": {
+      "source": "4f46c57b82ca0a791c945fde8075d2c4d8fcd907",
+      "translation": "553d2ad385e9a983030c04ae5ca7f5c36e27a828"
+    },
+    "modals.taskEdit.timeEstimate.hours": {
+      "source": "9e25a34e635a123f8958bbe26e7c4843278597fb",
+      "translation": "99f6904ff388b3839a31f6a1828287b921434766"
+    },
+    "modals.taskEdit.timeEstimate.minutes": {
+      "source": "092f99ea11a34a8490e7a767a83a42fc45634f82",
+      "translation": "28bf227b9bf77d7be07a37686bd3dc3b9138dc1f"
     },
     "modals.taskEdit.reminderOverlay.title": {
       "source": "4b089ec90c0e2d99933d6957626ad062473fcff9",
